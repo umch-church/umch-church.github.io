@@ -1,11 +1,11 @@
 {
- "name": "주일 출석부",
- "short_name": "출석부",
+ "name": "우면창신교회 출석부",
+ "short_name": "창신 출석",
  "start_url": ".",
  "scope": ".",
  "display": "standalone",
  "background_color": "#f6f6f7",
- "theme_color": "#3a5bf0",
+ "theme_color": "#243ad6",
  "icons": [
   {
    "src": "icon-192.png",
