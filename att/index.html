@@ -23,5 +23,12 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
 <body>
 <!-- 구글 Apps Script 웹 앱을 이 페이지 안에 띄웁니다. 이렇게 열면 구글 안내 줄이 나오지 않습니다. -->
 <iframe src="https://script.google.com/macros/s/AKfycbxzOJNbyFPAFULBIhwgw2ylojlfTB9LXSBdIaaHSLKJ2dJaUD1I4SpyJuQ_yR8OjMtK/exec" title="출석부" allow="clipboard-write; fullscreen"></iframe>
+<script>
+// 앱(구글 Apps Script)이 접속 코드를 이 페이지에 맡겨 둡니다. 휴대폰 홈 화면 앱에서 다시 열어도 코드를 또 넣지 않게 하려는 것입니다.
+(function(){var KEYS={'att-code':1,'cw-code':1},OK=/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/;
+addEventListener('message',function(e){var d=e.data;if(!OK.test(e.origin)||!d||d.umch!==1)return;
+  try{if(d.ask&&KEYS[d.ask])e.source.postMessage({umch:1,k:d.ask,v:localStorage.getItem('umch:'+d.ask)||''},e.origin);
+  else if(KEYS[d.k]){if(d.v)localStorage.setItem('umch:'+d.k,String(d.v).slice(0,200));else localStorage.removeItem('umch:'+d.k)}}catch(_){}});})();
+</script>
 </body>
 </html>
